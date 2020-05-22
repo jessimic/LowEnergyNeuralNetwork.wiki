@@ -6,7 +6,7 @@
 	- `job_template...` should have all the flags/args you want for `create_training` code 
 	- You can submit all these as jobs or run them locally with bash
 - To flatten energy distribution, use `flatten_energy_distribution.py`
-	- Use `check_energybins.py` to apply cuts and find optimal input for "max_per_bins" arg
+	- Use `check_energybins.py` ([code description](https://github.com/jessimic/LowEnergyNeuralNetwork/wiki/Scripts-to-Evaluate-Check-Data)) to apply cuts and find optimal input for "max_per_bins" arg
 	- Concatenating is the time bottleneck, so suggest to run in segments
 	- Don't forget to cut! Beware of the defaults
 		- Energy max
@@ -81,7 +81,7 @@ Can also put out a [evt # x 7] labels for old reco
 
 - `flatten_energy_distribution.py` - reads in multiple files and saves events only if that current energy bin has not reached its maximum
 	- Throws away any event that is "superfluous" after maximum reached per bin
-	- User specifies maximum per bin (use `check_energybins.py` to determine) and GeV size of bins
+	- User specifies maximum per bin (use `check_energybins.py` to determine -- see [code description](https://github.com/jessimic/LowEnergyNeuralNetwork/wiki/Scripts-to-Evaluate-Check-Data)) and GeV size of bins
 	- Cuts can be applied to get accurate number of events in sample:
 		- Vertex cut start, parser arg
 		- Ending position cut, parser arg
