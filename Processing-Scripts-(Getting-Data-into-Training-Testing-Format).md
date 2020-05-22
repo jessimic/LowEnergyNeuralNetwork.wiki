@@ -18,14 +18,16 @@
 	- Separating into outfiles will speed up the transform processing (next step), so it is suggested to do here (AFTER SHUFFLING)
 	- Example scripts in `/make_jobs/make_even/`
 	- Example for batches of submission scripts (one for each sim number): 
-```python $INDIR/flatten_energy_distribution.py -i NuMu_140000_000???_level2_sim2.zst_lt200_NOvertex_IC19.hdf5 -o NuMu_140000_level2_sim2_IC19 
-	--emax 100 --emin 5 --max_per_bin 36034 --cuts CC --shuffle False 
-	--num_out 1 --start "old_start_DC" --end "all_end"
-	```
+```
+python $INDIR/flatten_energy_distribution.py -i NuMu_140000_000???_level2_sim2.zst_lt200_NOvertex_IC19.hdf5 
+-o NuMu_140000_level2_sim2_IC19 --emax 100 --emin 5 --max_per_bin 36034 
+--cuts CC --shuffle False --num_out 1 --start "old_start_DC" --end "all_end"
+```
 	- Example for final level submission script (put 7 intermediate files together):
-```python $INDIR/flatten_energy_distribution.py -i NuMu_140000_level2_sim?_IC19lt150_CC_start_IC7_all_end_flat_145bins_46240evtperbin.hdf5 -o NuMu_140000_level2_IC19_ 
---emax 100 --emin 5 --max_per_bin 36034 --cuts CC --start old_start_DC --shuffle True 
---num_out 7
+```
+python $INDIR/flatten_energy_distribution.py -i NuMu_140000_level2_sim?_IC19lt150_CC_start_IC7_all_end_flat_145bins_46240evtperbin.hdf5
+-o NuMu_140000_level2_IC19_ --emax 100 --emin 5 --max_per_bin 36034
+--cuts CC --start old_start_DC --shuffle True --num_out 7
 ```
 	- Scripts for HPCC in `make_jobs/
 - Cut, concatenate, and transform data with `cut_concat_transform_separate_files.py`
@@ -41,10 +43,11 @@
 		- You don't need to shuffle again, if you already did in the last step
 	- Example scripts in `/make_jobs/make_even/transform` and `/make_jobs/concat`
 	- Example for transforming one file
-```python $INDIR/cut_concat_transform_separate_files.py -i NuMu_140000_level2_IC19_lt150_CC_start_IC7_all_end_flat_145bins_46240evtperbin_file00.hdf5 
-	-o NuMu_140000_level2_IC19_lt150_CC_start_IC7_all_end_flat_145bins_46240evtperbin_file00
-	-c CC --emax 100 --emin 5 --shuffle False --trans_output True --tmax 200.0 --num_out 1```
-	
+```
+python $INDIR/cut_concat_transform_separate_files.py -i NuMu_140000_level2_IC19_lt150_CC_start_IC7_all_end_flat_145bins_46240evtperbin_file00.hdf5
+-o NuMu_140000_level2_IC19_lt150_CC_start_IC7_all_end_flat_145bins_46240evtperbin_file00
+-c CC --emax 100 --emin 5 --shuffle False --trans_output True --tmax 200.0 --num_out 1
+```
 
 ## Description of Scripts
 - `create_training_file_perDOM_nocut.py` - data from i3 to output hdf5
