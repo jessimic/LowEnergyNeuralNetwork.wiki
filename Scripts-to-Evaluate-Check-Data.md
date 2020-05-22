@@ -1,0 +1,32 @@
+- `check_energybins.py` - quickly read in many files and make distribution of energy
+	- Used to determine how to make flat sample
+	- Prints the number of events in the smallest populated bin
+	- Use that information for `flatten_energy_distribution.py`
+	- Cuts can be applied to get accurate number of events in sample:
+		- Vertex cut start, parser arg
+		- Ending position cut, parser arg
+		- Energy maximum, parser arg
+		- Energy minimum, parser arg
+	- Able to use for transformed files (`--tranformed` flag)
+		- Undoes the tranformations before calculating the vertex positions
+		- Assumes track and azimuth indices were switched during transformation
+		- Must specifiy the tmax to multiply track length by (to undo MaxAbs)
+		- Energy will be miltipled by emax (to undo MaxAbs)
+	
+- `check_inputoutput.py` - plots input and output features of training files
+	- Assumes train, test, validate arrays in file
+	- Tries to import reco array, if it exists
+	- Plots histograms of all 5 input variables (TAKES A LONG TIME TO FLATTEN) and 8 output variables
+	- Also prints out neutrino/anti fraction, Track fraction, CC fraction
+
+- `check_containment.py` - plots the starting anding ending positions after cuts
+	- Used to check that containment cut worked
+	- Cuts can be applied:
+		- Energy maximum, parser arg
+		- Energy minimum, parser arg
+		- Type cut (CC, NC, etc.)
+	- Able to use for transformed files (`--tranformed` flag)
+		- Undoes the tranformations before calculating the vertex positions
+		- Assumes track and azimuth indices were switched during transformation
+		- Must specifiy the tmax to multiply track length by (to undo MaxAbs)
+		- Energy will be miltipled by emax (to undo MaxAbs)
